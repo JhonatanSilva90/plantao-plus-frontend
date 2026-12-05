@@ -1,0 +1,300 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.title {
+  font-weight: 600 !important;
+}
+
+.shiftList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.shiftCard {
+  display: flex;
+  align-items: stretch;
+  border: 1px solid #e5ebe7;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+  overflow: hidden;
+}
+
+.hospitalStripe {
+  width: 5px;
+  flex-shrink: 0;
+}
+
+.cardContent {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px !important;
+
+  &:last-child {
+    padding-bottom: 12px !important;
+  }
+}
+
+.shiftInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.hospitalName {
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  color: #17231d;
+}
+
+.shiftDate {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+
+  svg {
+    font-size: 14px;
+    color: #78847d;
+  }
+
+  p {
+    font-size: 12px;
+    color: #78847d;
+    white-space: nowrap;
+  }
+}
+
+.amount {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 10px;
+  border-radius: 6px;
+
+  p {
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+}
+
+.emptyMessage {
+  color: #78847d;
+}
+
+.cardAction {
+  display: flex !important;
+  align-items: stretch;
+  text-align: left;
+  width: 100%;
+  height: 100%;
+}
+
+.hospitalStripe {
+  width: 5px;
+  min-width: 5px;
+  flex-shrink: 0;
+  align-self: stretch;
+}
+
+.shiftDialog {
+  :global(.MuiDialog-paper) {
+    border-radius: 16px;
+  }
+}
+
+.dialogContent {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 24px !important;
+}
+
+.dialogDate {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  svg {
+    font-size: 25px;
+    color: #087a50;
+  }
+
+  p {
+    color: #087a50;
+    font-size: 18px;
+    font-weight: 700;
+    text-transform: capitalize;
+  }
+}
+
+.hospitalInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px;
+  background: #f5f8f6;
+  border-radius: 12px;
+}
+
+.hospitalDetails {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.hospitalIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  background: #e5f3ec;
+  border-radius: 10px;
+
+  svg {
+    color: #087a50;
+    font-size: 25px;
+  }
+}
+
+.hospitalText {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.hospitalName {
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  color: #17231d;
+}
+
+.shiftTime {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+
+  svg {
+    font-size: 15px;
+    color: #78847d;
+  }
+
+  p {
+    font-size: 13px;
+    color: #78847d;
+  }
+}
+
+.shiftSummary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.shiftValue {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+
+  p:first-child {
+    font-size: 12px;
+    color: #78847d;
+  }
+
+  p:last-child {
+    font-size: 19px;
+    font-weight: 700;
+    color: #087a50;
+  }
+}
+
+.statusPill {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 10px;
+  border-radius: 30px;
+  white-space: nowrap;
+
+  svg {
+    font-size: 20px;
+  }
+
+  p {
+    font-size: 12px;
+    font-weight: 700;
+  }
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sectionTitle {
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  color: #17231d;
+}
+
+.actionButton {
+  justify-content: flex-start !important;
+  min-height: 46px;
+  padding: 10px 14px !important;
+  border-color: #e5ebe7 !important;
+  border-radius: 9px !important;
+  color: #17231d !important;
+  text-transform: none !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+
+  .MuiButton-startIcon {
+    color: #087a50;
+  }
+}
+
+.cancelButton {
+  border-color: #f2dada !important;
+  background: #fff5f5 !important;
+  color: #dc5555 !important;
+
+  &:hover {
+    background: #fceaea !important;
+    border-color: #dc5555 !important;
+  }
+
+  .MuiButton-startIcon {
+    color: #dc5555;
+  }
+}
+
+.dialogActions {
+  padding: 0 24px 24px !important;
+
+  button {
+    min-height: 46px;
+    border-radius: 9px;
+    background: #087a50;
+    font-weight: 700;
+    text-transform: none;
+
+    &:hover {
+      background: #075b3c;
+    }
+  }
+}
