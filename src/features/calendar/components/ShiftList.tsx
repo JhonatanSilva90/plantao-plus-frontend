@@ -9,6 +9,7 @@ import {
   DialogTitle,
   Divider,
   Typography,
+  TextField,
 } from "@mui/material";
 import CalendarTodayOutlinedIcon from "@mui/icons-material/CalendarTodayOutlined";
 import dayjs from "dayjs";
@@ -17,12 +18,11 @@ import type { Dayjs } from "dayjs";
 import type { Shift } from "../../../types/shift";
 import type { Hospital } from "../../../types/hospital";
 import CalendarMonthOutlinedIcon from "@mui/icons-material/CalendarMonthOutlined";
-import LocalHospitalOutlinedIcon from "@mui/icons-material/LocalHospitalOutlined";
+import DomainAddIcon from "@mui/icons-material/DomainAdd";
 import AccessTimeOutlinedIcon from "@mui/icons-material/AccessTimeOutlined";
 import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 import EventAvailableOutlinedIcon from "@mui/icons-material/EventAvailableOutlined";
 import SwapHorizOutlinedIcon from "@mui/icons-material/SwapHorizOutlined";
-import CancelOutlinedIcon from "@mui/icons-material/CancelOutlined";
 import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
 import styles from "./ShiftList.module.scss";
@@ -31,13 +31,15 @@ interface ShiftListProps {
   shifts: Shift[];
   hospitals: Hospital[];
   displayedMonth: Dayjs | null;
+  onEdit: (shift: Shift) => void;
+  onDelete: (shiftId: string) => Promise<void> | void;
+  onTransfer: (shift: Shift, observation: string) => Promise<void> | void;
 }
 
 const statusLabels: Record<Shift["status"], string> = {
   SCHEDULED: "Agendado",
   COMPLETED: "Realizado",
   TRANSFERRED: "Transferido",
-  CANCELLED: "Cancelado",
 };
 
 const statusStyles = {
@@ -59,7 +61,7 @@ const statusStyles = {
   CANCELLED: {
     color: "#DC5555",
     background: "#FCEAEA",
-    icon: <CancelOutlinedIcon />,
+    icon: <DeleteOutlineOutlinedIcon />,
   },
 };
 
@@ -67,8 +69,14 @@ export function ShiftList({
   shifts,
   hospitals,
   displayedMonth,
+  onDelete,
+  onEdit,
+  onTransfer,
 }: ShiftListProps) {
   const [selectedShift, setSelectedShift] = useState<Shift | null>(null);
+  const [shiftToDelete, setShiftToDelete] = useState<Shift | null>(null);
+  const [transferShift, setTransferShift] = useState<Shift | null>(null);
+  const [transferObservation, setTransferObservation] = useState("");
 
   if (!displayedMonth) {
     return (
@@ -161,7 +169,7 @@ export function ShiftList({
               <div className={styles.hospitalInfo}>
                 <div className={styles.hospitalDetails}>
                   <div className={styles.hospitalIcon}>
-                    <LocalHospitalOutlinedIcon />
+                    <DomainAddIcon />
                   </div>
 
                   <div className={styles.hospitalText}>
@@ -220,23 +228,28 @@ export function ShiftList({
                   startIcon={<EditOutlinedIcon />}
                   className={styles.actionButton}
                   onClick={() => {
-                    // Implementaremos a edição posteriormente.
+                    onEdit(selectedShift!);
+                    setSelectedShift(null);
                   }}
                 >
                   Editar
                 </Button>
 
-                <Button
-                  variant="outlined"
-                  fullWidth
-                  startIcon={<SwapHorizOutlinedIcon />}
-                  className={styles.actionButton}
-                  onClick={() => {
-                    // Implementaremos a transferência posteriormente.
-                  }}
-                >
-                  Passar plantão
-                </Button>
+                {selectedShift.status === "SCHEDULED" && (
+                  <Button
+                    variant="outlined"
+                    fullWidth
+                    startIcon={<SwapHorizOutlinedIcon />}
+                    className={styles.actionButton}
+                    onClick={() => {
+                      setTransferShift(selectedShift);
+                      setTransferObservation("");
+                      setSelectedShift(null);
+                    }}
+                  >
+                    Transferir plantão
+                  </Button>
+                )}
 
                 <Button
                   variant="outlined"
@@ -244,10 +257,11 @@ export function ShiftList({
                   startIcon={<DeleteOutlineOutlinedIcon />}
                   className={`${styles.actionButton} ${styles.cancelButton}`}
                   onClick={() => {
-                    // Implementaremos o cancelamento posteriormente.
+                    setShiftToDelete(selectedShift);
+                    setSelectedShift(null);
                   }}
                 >
-                  Cancelar plantão
+                  Excluir plantão
                 </Button>
               </div>
             </DialogContent>
@@ -260,6 +274,142 @@ export function ShiftList({
                 onClick={() => setSelectedShift(null)}
               >
                 Fechar
+              </Button>
+            </DialogActions>
+          </>
+        )}
+      </Dialog>
+      <Dialog
+        open={shiftToDelete !== null}
+        onClose={() => setShiftToDelete(null)}
+        fullWidth
+        maxWidth="xs"
+      >
+        <DialogContent>
+          <Typography variant="h6" gutterBottom>
+            Excluir plantão?
+          </Typography>
+
+          <Typography>
+            Tem certeza de que deseja excluir este plantão? Essa ação não poderá
+            ser desfeita.
+          </Typography>
+        </DialogContent>
+
+        <DialogActions>
+          <Button onClick={() => setShiftToDelete(null)}>Voltar</Button>
+
+          <Button
+            color="error"
+            variant="contained"
+            onClick={async () => {
+              if (!shiftToDelete) return;
+
+              await onDelete(shiftToDelete.id);
+              setShiftToDelete(null);
+            }}
+          >
+            Confirmar exclusão
+          </Button>
+        </DialogActions>
+      </Dialog>
+      <Dialog
+        open={transferShift !== null}
+        onClose={() => {
+          setTransferShift(null);
+          setTransferObservation("");
+        }}
+        fullWidth
+        maxWidth="xs"
+        className={styles.transferDialog}
+      >
+        {transferShift && (
+          <>
+            <DialogTitle className={styles.transferTitle}>
+              Transferir plantão
+            </DialogTitle>
+
+            <DialogContent className={styles.transferContent}>
+              {/* Resumo do plantão */}
+              <div className={styles.transferSummary}>
+                <div className={styles.transferHospital}>
+                  <div className={styles.hospitalIcon}>
+                    <DomainAddIcon />
+                  </div>
+
+                  <div>
+                    <Typography className={styles.transferHospitalName}>
+                      {hospitals.find(
+                        (hospital) => hospital.id === transferShift.hospitalId,
+                      )?.name ?? "Hospital não encontrado"}
+                    </Typography>
+
+                    <Typography className={styles.transferDate}>
+                      {dayjs(transferShift.startAt).format("DD/MM")} ·{" "}
+                      {dayjs(transferShift.startAt).format("HH[h]")} às{" "}
+                      {dayjs(transferShift.endAt).format("HH[h]")}
+                    </Typography>
+                  </div>
+                </div>
+
+                <Typography className={styles.transferAmount}>
+                  {transferShift.amount.toLocaleString("pt-BR", {
+                    style: "currency",
+                    currency: "BRL",
+                  })}
+                </Typography>
+              </div>
+
+              <Divider />
+
+              {/* Observação */}
+              <div className={styles.transferObservation}>
+                <Typography className={styles.transferSectionTitle}>
+                  Observação
+                </Typography>
+
+                <TextField
+                  fullWidth
+                  multiline
+                  rows={3}
+                  placeholder="Adicione uma observação sobre a transferência..."
+                  value={transferObservation}
+                  onChange={(event) =>
+                    setTransferObservation(event.target.value)
+                  }
+                  required
+                />
+
+                <Typography className={styles.transferHelper}>
+                  Opcional: informe o nome do médico para quem passou o plantão
+                  ou outras informações relevantes.
+                </Typography>
+              </div>
+            </DialogContent>
+
+            <DialogActions className={styles.transferActions}>
+              <Button
+                fullWidth
+                variant="outlined"
+                onClick={() => {
+                  setTransferShift(null);
+                  setTransferObservation("");
+                }}
+              >
+                Cancelar
+              </Button>
+
+              <Button
+                fullWidth
+                variant="contained"
+                onClick={async () => {
+                  await onTransfer(transferShift, transferObservation.trim());
+
+                  setTransferShift(null);
+                  setTransferObservation("");
+                }}
+              >
+                Transferir
               </Button>
             </DialogActions>
           </>

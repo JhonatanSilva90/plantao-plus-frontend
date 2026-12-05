@@ -1,8 +1,4 @@
-export type ShiftStatus =
-  | "SCHEDULED"
-  | "COMPLETED"
-  | "TRANSFERRED"
-  | "CANCELLED";
+export type ShiftStatus = "SCHEDULED" | "COMPLETED" | "TRANSFERRED";
 
 export interface Shift {
   id: string;

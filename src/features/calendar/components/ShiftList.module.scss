@@ -25,7 +25,9 @@
 
 .hospitalStripe {
   width: 5px;
+  min-width: 5px;
   flex-shrink: 0;
+  align-self: stretch;
 }
 
 .cardContent {
@@ -100,13 +102,6 @@
   height: 100%;
 }
 
-.hospitalStripe {
-  width: 5px;
-  min-width: 5px;
-  flex-shrink: 0;
-  align-self: stretch;
-}
-
 .shiftDialog {
   :global(.MuiDialog-paper) {
     border-radius: 16px;
@@ -164,7 +159,7 @@
   border-radius: 10px;
 
   svg {
-    color: #087a50;
+    color: #3978c5;
     font-size: 25px;
   }
 }
@@ -174,12 +169,6 @@
   flex-direction: column;
   gap: 5px;
   min-width: 0;
-}
-
-.hospitalName {
-  font-size: 15px !important;
-  font-weight: 700 !important;
-  color: #17231d;
 }
 
 .shiftTime {
@@ -268,21 +257,6 @@
   }
 }
 
-.cancelButton {
-  border-color: #f2dada !important;
-  background: #fff5f5 !important;
-  color: #dc5555 !important;
-
-  &:hover {
-    background: #fceaea !important;
-    border-color: #dc5555 !important;
-  }
-
-  .MuiButton-startIcon {
-    color: #dc5555;
-  }
-}
-
 .dialogActions {
   padding: 0 24px 24px !important;
 
@@ -295,6 +269,109 @@
 
     &:hover {
       background: #075b3c;
+    }
+  }
+}
+
+.transferDialog {
+  :global(.MuiDialog-paper) {
+    border-radius: 16px;
+  }
+}
+
+.transferTitle {
+  font-size: 18px !important;
+  font-weight: 600 !important;
+  text-align: center;
+  padding-bottom: 12px !important;
+}
+
+.transferContent {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.transferSummary {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 12px;
+  background-color: #eaf4ee;
+}
+
+.transferHospital {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.transferHospitalName {
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  color: #17231d;
+}
+
+.transferDate {
+  font-size: 12px !important;
+  color: #78847d;
+  margin-top: 3px !important;
+}
+
+.transferAmount {
+  font-size: 21px !important;
+  font-weight: 700 !important;
+  color: #087a50;
+  text-align: center;
+}
+
+.transferObservation {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.transferSectionTitle {
+  font-size: 14px !important;
+  font-weight: 600 !important;
+}
+
+.transferHelper {
+  font-size: 11px !important;
+  color: #78847d;
+}
+
+.transferActions {
+  display: flex;
+  gap: 12px;
+  padding: 8px 16px 20px !important;
+
+  button {
+    flex: 1;
+    min-width: 0;
+    min-height: 44px;
+    border-radius: 24px;
+    font-weight: 600;
+    text-transform: none;
+  }
+
+  button:first-child {
+    background-color: #dc5555;
+    color: #ffffff;
+    border-color: #dc5555;
+
+    &:hover {
+      background-color: #c74747;
+      border-color: #c74747;
+    }
+  }
+
+  button:last-child {
+    background-color: #087a50;
+
+    &:hover {
+      background-color: #075b3c;
     }
   }
 }
