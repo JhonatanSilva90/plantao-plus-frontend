@@ -11,9 +11,10 @@ import {
 import {
   CalendarMonth,
   AccountBalanceWallet,
-  LocalHospital,
+  DomainAdd,
   PersonOutlined,
   NotificationsNone,
+  History,
 } from "@mui/icons-material";
 
 import { Outlet, useLocation, useNavigate } from "react-router-dom";
@@ -23,7 +24,8 @@ import styles from "./AppLayout.module.scss";
 const navigationItems = [
   { label: "Agenda", value: "/", icon: <CalendarMonth /> },
   { label: "Financeiro", value: "/financeiro", icon: <AccountBalanceWallet /> },
-  { label: "Hospitais", value: "/hospitais", icon: <LocalHospital /> },
+  { label: "Hospitais", value: "/hospitais", icon: <DomainAdd /> },
+  { label: "Histórico", value: "/historico", icon: <History /> },
   { label: "Perfil", value: "/perfil", icon: <PersonOutlined /> },
 ];
 

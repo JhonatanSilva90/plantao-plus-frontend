@@ -1,5 +1,5 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-
+import { HistoryPage } from "../../features/history/pages/HistoryPage";
 import AppLayout from "../../components/layout/AppLayout";
 import { CalendarPage } from "../../features/calendar/pages/CalendarPage";
 
@@ -29,6 +29,7 @@ function AppRoutes() {
             path="/hospitais"
             element={<PlaceholderPage title="Hospitais" />}
           />
+          <Route path="/historico" element={<HistoryPage />} />
 
           <Route path="/perfil" element={<PlaceholderPage title="Perfil" />} />
         </Route>
