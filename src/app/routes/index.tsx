@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { HistoryPage } from "../../features/history/pages/HistoryPage";
 import AppLayout from "../../components/layout/AppLayout";
 import { CalendarPage } from "../../features/calendar/pages/CalendarPage";
+import { HospitalsPage } from "../../features/hospitals/pages/HospitalsPage";
 
 import { Typography } from "@mui/material";
 
@@ -25,10 +26,7 @@ function AppRoutes() {
             element={<PlaceholderPage title="Financeiro" />}
           />
 
-          <Route
-            path="/hospitais"
-            element={<PlaceholderPage title="Hospitais" />}
-          />
+          <Route path="/hospitais" element={<HospitalsPage />} />
           <Route path="/historico" element={<HistoryPage />} />
 
           <Route path="/perfil" element={<PlaceholderPage title="Perfil" />} />
