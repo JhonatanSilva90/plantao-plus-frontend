@@ -3,6 +3,7 @@ import { HistoryPage } from "../../features/history/pages/HistoryPage";
 import AppLayout from "../../components/layout/AppLayout";
 import { CalendarPage } from "../../features/calendar/pages/CalendarPage";
 import { HospitalsPage } from "../../features/hospitals/pages/HospitalsPage";
+import { FinancePage } from "../../features/finance/pages/FinancePage";
 
 import { Typography } from "@mui/material";
 
@@ -21,10 +22,7 @@ function AppRoutes() {
         <Route element={<AppLayout />}>
           <Route path="/" element={<CalendarPage />} />
 
-          <Route
-            path="/financeiro"
-            element={<PlaceholderPage title="Financeiro" />}
-          />
+          <Route path="/financeiro" element={<FinancePage />} />
 
           <Route path="/hospitais" element={<HospitalsPage />} />
           <Route path="/historico" element={<HistoryPage />} />

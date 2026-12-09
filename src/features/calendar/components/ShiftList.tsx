@@ -10,12 +10,15 @@ import {
   Divider,
   Typography,
   TextField,
+  FormControlLabel,
+  Radio,
+  RadioGroup,
 } from "@mui/material";
 import CalendarTodayOutlinedIcon from "@mui/icons-material/CalendarTodayOutlined";
 import dayjs from "dayjs";
 import { useState } from "react";
 import type { Dayjs } from "dayjs";
-import type { Shift } from "../../../types/shift";
+import type { Shift, PaymentRecipient } from "../../../types/shift";
 import type { Hospital } from "../../../types/hospital";
 import CalendarMonthOutlinedIcon from "@mui/icons-material/CalendarMonthOutlined";
 import DomainAddIcon from "@mui/icons-material/DomainAdd";
@@ -33,7 +36,11 @@ interface ShiftListProps {
   displayedMonth: Dayjs | null;
   onEdit: (shift: Shift) => void;
   onDelete: (shiftId: string) => Promise<void> | void;
-  onTransfer: (shift: Shift, observation: string) => Promise<void> | void;
+  onTransfer: (
+    shift: Shift,
+    observation: string,
+    paymentRecipient: PaymentRecipient,
+  ) => Promise<void> | void;
 }
 
 const statusLabels: Record<Shift["status"], string> = {
@@ -77,6 +84,9 @@ export function ShiftList({
   const [shiftToDelete, setShiftToDelete] = useState<Shift | null>(null);
   const [transferShift, setTransferShift] = useState<Shift | null>(null);
   const [transferObservation, setTransferObservation] = useState("");
+  const [paymentRecipient, setPaymentRecipient] = useState<
+    PaymentRecipient | ""
+  >("");
 
   if (!displayedMonth) {
     return (
@@ -245,6 +255,7 @@ export function ShiftList({
                       setTransferShift(selectedShift);
                       setTransferObservation("");
                       setSelectedShift(null);
+                      setPaymentRecipient("");
                     }}
                   >
                     Transferir plantão
@@ -318,6 +329,7 @@ export function ShiftList({
         onClose={() => {
           setTransferShift(null);
           setTransferObservation("");
+          setPaymentRecipient("");
         }}
         fullWidth
         maxWidth="xs"
@@ -361,6 +373,31 @@ export function ShiftList({
               </div>
 
               <Divider />
+              {/* Direito ao recebimento */}
+              <div className={styles.transferObservation}>
+                <Typography className={styles.transferSectionTitle}>
+                  Quem terá direito ao recebimento?
+                </Typography>
+
+                <RadioGroup
+                  value={paymentRecipient}
+                  onChange={(event) =>
+                    setPaymentRecipient(event.target.value as PaymentRecipient)
+                  }
+                >
+                  <FormControlLabel
+                    value="SELF"
+                    control={<Radio />}
+                    label="Eu continuo com o direito ao recebimento"
+                  />
+
+                  <FormControlLabel
+                    value="OTHER"
+                    control={<Radio />}
+                    label="Outro médico terá direito ao recebimento"
+                  />
+                </RadioGroup>
+              </div>
 
               {/* Observação */}
               <div className={styles.transferObservation}>
@@ -394,6 +431,7 @@ export function ShiftList({
                 onClick={() => {
                   setTransferShift(null);
                   setTransferObservation("");
+                  setPaymentRecipient("");
                 }}
               >
                 Cancelar
@@ -403,11 +441,17 @@ export function ShiftList({
                 fullWidth
                 variant="contained"
                 onClick={async () => {
-                  await onTransfer(transferShift, transferObservation.trim());
+                  await onTransfer(
+                    transferShift,
+                    transferObservation.trim(),
+                    paymentRecipient as PaymentRecipient,
+                  );
 
                   setTransferShift(null);
                   setTransferObservation("");
+                  setPaymentRecipient("");
                 }}
+                disabled={!paymentRecipient}
               >
                 Transferir
               </Button>

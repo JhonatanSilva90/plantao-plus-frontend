@@ -11,7 +11,7 @@ import {
   updateShift,
 } from "../../../services/shiftService";
 import type { ShiftFormData } from "../../shifts/schemas/shiftSchema";
-import type { Shift } from "../../../types/shift";
+import type { Shift, PaymentRecipient } from "../../../types/shift";
 import { getHospitals } from "../../../services/hospitalService";
 import type { Hospital } from "../../../types/hospital";
 import { ShiftList } from "./ShiftList";
@@ -90,7 +90,11 @@ export function CalendarGrid() {
     )
     .sort((a, b) => dayjs(a.startAt).valueOf() - dayjs(b.startAt).valueOf());
 
-  const handleTransferShift = async (shift: Shift, observation: string) => {
+  const handleTransferShift = async (
+    shift: Shift,
+    observation: string,
+    paymentRecipient: PaymentRecipient,
+  ) => {
     const transferNote = observation.trim();
 
     const updatedNotes = [
@@ -103,6 +107,7 @@ export function CalendarGrid() {
     const updatedShift: Shift = {
       ...shift,
       status: "TRANSFERRED",
+      paymentRecipient,
       notes: updatedNotes || undefined,
       updatedAt: new Date().toISOString(),
     };
