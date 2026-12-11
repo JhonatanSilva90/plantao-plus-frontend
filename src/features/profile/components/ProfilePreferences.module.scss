@@ -1,0 +1,36 @@
+.card {
+  border-radius: 14px;
+  padding: 8px;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.title {
+  font-weight: 600;
+}
+
+.preference {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.icon {
+  color: #087a50;
+  font-size: 24px;
+}
+
+.description {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.subtitle {
+  color: #78847d;
+  font-size: 14px;
+}

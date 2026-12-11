@@ -4,16 +4,7 @@ import AppLayout from "../../components/layout/AppLayout";
 import { CalendarPage } from "../../features/calendar/pages/CalendarPage";
 import { HospitalsPage } from "../../features/hospitals/pages/HospitalsPage";
 import { FinancePage } from "../../features/finance/pages/FinancePage";
-
-import { Typography } from "@mui/material";
-
-function PlaceholderPage({ title }: { title: string }) {
-  return (
-    <Typography variant="h4" component="h2">
-      {title}
-    </Typography>
-  );
-}
+import { ProfilePage } from "../../features/profile/pages/ProfilePage";
 
 function AppRoutes() {
   return (
@@ -27,7 +18,7 @@ function AppRoutes() {
           <Route path="/hospitais" element={<HospitalsPage />} />
           <Route path="/historico" element={<HistoryPage />} />
 
-          <Route path="/perfil" element={<PlaceholderPage title="Perfil" />} />
+          <Route path="/perfil" element={<ProfilePage />} />
         </Route>
       </Routes>
     </BrowserRouter>

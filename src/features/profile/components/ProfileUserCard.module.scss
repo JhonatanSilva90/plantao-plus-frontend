@@ -1,0 +1,42 @@
+.card {
+  border-radius: 14px;
+  padding: 8px;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.name {
+  font-weight: 600;
+}
+
+.description {
+  color: #78847d;
+}
+
+.userInfo {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.avatar {
+  width: 88px;
+  height: 88px;
+  flex-shrink: 0;
+  background-color: #e5f3ec;
+  color: #087a50;
+}
+
+.avatar svg {
+  font-size: 42px;
+}
+
+.userDetails {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
